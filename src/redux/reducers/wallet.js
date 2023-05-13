@@ -10,11 +10,9 @@ const INITIAL_STATE = {
 const walletReducer = (state = INITIAL_STATE, action) => {
   switch (action.type) {
   case GET_CURRENCIES:
-	  return {
-      ...state,
-      currencies: action.payload };
+    return { ...state, currencies: action.payload };
   default:
-	  return state;
+    return state;
   }
 };
 

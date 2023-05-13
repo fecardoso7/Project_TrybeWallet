@@ -25,12 +25,11 @@ class WalletForm extends Component {
           placeholder="descrição"
         />
         <select data-testid="currency-input" name="currency">
-          {currencies.map((cur) => (<option
-            key={ cur }
-            value="currencies"
-          >
-            {cur}
-          </option>))}
+          {currencies.map((coin) => (
+            <option value={ coin } key={ coin }>
+              {coin}
+            </option>
+          ))}
         </select>
         <select name="payment-method" data-testid="method-input">
           <option value="payment-method">Dinheiro</option>
