@@ -3,7 +3,13 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 
 class Table extends Component {
+  handleClickDelete = (id) => {
+    const { dispatch } = this.props;
+    dispatch(removeDispenses(id));
+  };
+
   render() {
+    const { expenses } = this.props;
     return (
       <div>
         <table>
@@ -19,9 +25,54 @@ class Table extends Component {
             <th>Editar/Excluir</th>
           </tr>
         </table>
+        <tbody>
+          { expenses.map((
+            {
+              method,
+              id,
+              value,
+              tag,
+              description,
+              currency,
+              exchangeRates,
+            },
+          ) => (
+            <tr key={ id }>
+              <td>{ tag }</td>
+              <td>{ description }</td>
+              <td>{ method }</td>
+              <td>{ exchangeRates[currency].name }</td>
+              <td>{ Number(value).toFixed(2) }</td>
+              <td>{ Number(exchangeRates[currency].ask).toFixed(2) }</td>
+              <td>
+                { (Number(value) * Number(exchangeRates[currency].ask)).toFixed(2) }
+              </td>
+              <td>Real</td>
+              <td>
+                <button
+                  type="button"
+                  data-testid="delete-btn"
+                  onClick={ () => this.handleClickDelete(id) }
+                >
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
       </div>
     );
   }
 }
 
-export default Table;
+const mapStateToProps = (state) => ({
+  expenses: state.wallet.expenses,
+});
+
+Table.propTypes = {
+  expenses: PropTypes.shape({
+    map: PropTypes.func,
+  }),
+}.isRequired;
+
+export default connect(mapStateToProps)(Table);
