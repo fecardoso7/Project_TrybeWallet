@@ -67,7 +67,7 @@ class WalletForm extends Component {
 
         <label htmlFor="value">
           <input
-		    data-testid="value-input"
+            data-testid="value-input"
             type="number"
             name="value"
             value={ value }
@@ -78,7 +78,7 @@ class WalletForm extends Component {
 
         <label htmlFor="description">
           <input
-		    data-testid="description-input"
+            data-testid="description-input"
             type="text"
             name="description"
             value={ description }
@@ -89,7 +89,7 @@ class WalletForm extends Component {
 
         <label htmlFor="currency">
           <select
-		    data-testid="currency-input"
+            data-testid="currency-input"
             name="currency"
             id="currency"
             value={ currency }
@@ -105,7 +105,7 @@ class WalletForm extends Component {
 
         <label htmlFor="method">
           <select
-		    data-testid="method-input"
+            data-testid="method-input"
             name="method"
             id="method"
             value={ method }
@@ -119,7 +119,7 @@ class WalletForm extends Component {
 
         <label htmlFor="tag">
           <select
-		    data-testid="tag-input"
+            data-testid="tag-input"
             name="tag"
             id="tag"
             value={ tag }
@@ -134,8 +134,7 @@ class WalletForm extends Component {
         </label>
 
         <button type="button" onClick={ this.handleClick }>Adicionar despesa</button>
-      
-	  </form>
+      </form>
     );
   }
 }
