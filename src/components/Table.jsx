@@ -1,11 +1,12 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+import { removeExpense } from '../redux/actions';
 
 class Table extends Component {
-  handleClickDelete = (id) => {
+  deleteExpense = (id) => {
     const { dispatch } = this.props;
-    dispatch(removeDispenses(id));
+    dispatch(removeExpense(id));
   };
 
   render() {
@@ -49,13 +50,15 @@ class Table extends Component {
               </td>
               <td>Real</td>
               <td>
+
                 <button
                   type="button"
                   data-testid="delete-btn"
-                  onClick={ () => this.handleClickDelete(id) }
+                  onClick={ () => this.deleteExpense(id) }
                 >
                   Excluir
                 </button>
+
               </td>
             </tr>
           ))}
@@ -65,14 +68,15 @@ class Table extends Component {
   }
 }
 
+Table.propTypes = {
+  dispatch: PropTypes.func.isRequired,
+  expenses: PropTypes.arrayOf(PropTypes.shape({
+    currency: PropTypes.string,
+  })).isRequired,
+};
+
 const mapStateToProps = (state) => ({
   expenses: state.wallet.expenses,
 });
-
-Table.propTypes = {
-  expenses: PropTypes.shape({
-    map: PropTypes.func,
-  }),
-}.isRequired;
 
 export default connect(mapStateToProps)(Table);

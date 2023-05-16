@@ -1,8 +1,7 @@
-// Coloque aqui suas actions
-
 export const SAVE_EMAIL = 'SAVE_EMAIL ';
 export const GET_CURRENCIES = 'GET_CURRENCIES';
 export const PUT_EXPENSE = 'PUT_EXPENSE';
+export const REMOVE_EXPENSE = 'REMOVE_EXPENSE';
 
 export const saveEmail = (email) => ({
   type: SAVE_EMAIL,
@@ -14,6 +13,16 @@ const loadCurrencies = (currencies) => ({
   payload: currencies,
 });
 
+export const addExpense = (expense) => ({
+  type: PUT_EXPENSE,
+  payload: expense,
+});
+
+export const removeExpense = (expense) => ({
+  type: REMOVE_EXPENSE,
+  payload: expense,
+});
+
 export const getCurrencies = () => async (dispatch) => {
   const response = await
   fetch('https://economia.awesomeapi.com.br/json/all');
@@ -21,8 +30,3 @@ export const getCurrencies = () => async (dispatch) => {
   const currenciesFilter = Object.keys(data).filter((coin) => coin !== 'USDT');
   dispatch(loadCurrencies(currenciesFilter));
 };
-
-export const addExpense = (expense) => ({
-  type: PUT_EXPENSE,
-  payload: expense,
-});

@@ -18,6 +18,16 @@ class WalletForm extends Component {
     dispatch(getCurrencies());
   }
 
+  resetState = () => {
+    this.setState({
+      value: '',
+      description: '',
+      currency: 'USD',
+      method: 'Dinheiro',
+      tag: 'Alimentação',
+    });
+  };
+
   handleChange = ({ target: { name, value } }) => {
     this.setState({
       [name]: value,
@@ -38,13 +48,9 @@ class WalletForm extends Component {
     };
     dispatch(addExpense(expense));
 
+    this.resetState();
     this.setState((prevState) => ({
       id: prevState.id + 1,
-      value: '',
-      description: '',
-      currency: 'USD',
-      method: 'dinheiro',
-      tag: 'alimentacao',
     }));
   };
 
@@ -59,7 +65,13 @@ class WalletForm extends Component {
   };
 
   render() {
-    const { value, description, currency, method, tag } = this.state;
+    const {
+      value,
+      description,
+      currency,
+      method,
+      tag,
+    } = this.state;
     const { currencies } = this.props;
 
     return (
