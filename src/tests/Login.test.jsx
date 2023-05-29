@@ -6,46 +6,43 @@ import App from '../App';
 const emailTestId = 'email-input';
 const passwordTestId = 'password-input';
 
-describe('Testes para a página de Login', () => {
-  it('Testa a validação dos campos de input de e-mail e senha quando corretos', () => {
+describe('Test for login page', () => {
+  it('Tests validation of email and password input fields when correct', () => {
     renderWithRouterAndRedux(<App />);
-    const emailTesteTrue = 'teste@teste.com';
-    const senhaTesteTrue = '123456';
-
+    const emailTeste = 'teste@teste.com';
+    const senhaTeste = '123456';
     const emailInput = screen.getByTestId(emailTestId);
     const passwordInput = screen.getByTestId(passwordTestId);
     const btnEnviar = screen.getByRole('button', { name: /entrar/i });
 
-    userEvent.type(emailInput, emailTesteTrue);
-    userEvent.type(passwordInput, senhaTesteTrue);
+    userEvent.type(emailInput, emailTeste);
+    userEvent.type(passwordInput, senhaTeste);
     expect(btnEnviar).toBeEnabled();
   });
 
-  it('Testa a validação dos campos de input de e-mail e senha quando corretos', () => {
+  it('Tests validation of email and password input fields when correct', () => {
     renderWithRouterAndRedux(<App />);
     const wrongEmail = 'emailInvalido';
-    const wrongPassword = '2154';
-
+    const wrongPass = '2154';
     const inputEmail = screen.getByTestId(emailTestId);
     const inputPassword = screen.getByTestId(passwordTestId);
     const sendBtn = screen.getByRole('button', { name: /entrar/i });
 
     userEvent.type(inputEmail, wrongEmail);
-    userEvent.type(inputPassword, wrongPassword);
+    userEvent.type(inputPassword, wrongPass);
     expect(sendBtn).toBeDisabled();
   });
 
-  it('Verifica o comportamento do botão de Entrar', () => {
+  it('Checks the behavior of the Enter button', () => {
     const { history } = renderWithRouterAndRedux(<App />);
-    const testEmail = 'teste@gmail.com';
-    const testPassword = '123456';
-
+    const emailTest = 'teste@gmail.com';
+    const passTest = '123456';
     const emailInput = screen.getByTestId(emailTestId);
     const passwordInput = screen.getByTestId(passwordTestId);
     const btnEnviar = screen.getByRole('button', { name: /entrar/i });
 
-    userEvent.type(emailInput, testEmail);
-    userEvent.type(passwordInput, testPassword);
+    userEvent.type(emailInput, emailTest);
+    userEvent.type(passwordInput, passTest);
     expect(btnEnviar).toBeEnabled();
 
     userEvent.click(btnEnviar);

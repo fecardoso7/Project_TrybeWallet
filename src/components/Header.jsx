@@ -10,21 +10,18 @@ class Header extends Component {
     return (
       <div>
         <p data-testid="email-field">{email}</p>
-
         <div data-testid="total-field">
           {expenses.length > 0
             ? expenses
               .reduce((total, expense) => {
-                const { value, currency, exchangeRates } = expense;
+                const { currency, value, exchangeRates } = expense;
                 total += Number(exchangeRates[currency].ask) * Number(value);
                 return total;
               }, 0)
               .toFixed(2)
             : initialValue.toFixed(2)}
         </div>
-
         <div data-testid="header-currency-field">BRL</div>
-
       </div>
     );
   }

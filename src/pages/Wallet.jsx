@@ -7,6 +7,7 @@ class Wallet extends React.Component {
   render() {
     return (
       <>
+        TrybeWallet
         <Header />
         <WalletForm />
         <Table />
